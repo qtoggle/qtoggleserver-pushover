@@ -7,42 +7,20 @@ It provides push notifications for qToggleServer via [Pushover](https://pushover
 
 ## Install
 
-Install using pip:
-
-    pip install qtoggleserver-pushover
+Install the `qtoggleserver-pushover` package as shown in
+[Add-ons](https://github.com/qtoggle/qtoggleserver/wiki/Add-ons#installation), then restart qToggleServer.
 
 
 ## Usage
 
-You'll need to register your account on [Pushover](https://pushover.net/), if you haven't done it yet. On their home
-page, you'll see your *User Key*; copy it and use it in the configuration below. You can add more than one user key, if
-you plan to send notifications to multiple users.
+You'll need an account on [Pushover](https://pushover.net/) and two keys:
 
-Then, you'll need a registered Pushover application (you can register one [here](https://pushover.net/apps/build)).
-Copy the API key and use it in the configuration below:
+ * The _User Key_ is on their home page. You can use the keys of several users, to notify all of them.
+ * The _API Key_ belongs to a Pushover application, which you can register [here](https://pushover.net/apps/build).
 
+In qToggleServer, open _Event Handlers_, choose _Add Event Handler_ and pick _Pushover Notifications_ as the driver. The
+form describes each field. Set a filter, unless you want a notification for every event.
 
-##### `qtoggleserver.conf:`
-``` ini
-...
-event_handlers = [
-    ...
-    {
-        driver = "qtoggleserver.pushover.PushoverEventHandler"
-        user_keys = ["r7zxs1nj20w86bghyub5div8jyzyiw"]
-        api_key = "nwn1cmgc9m6sjhrv1o4roebpb31b5i"
-        sound = "pushover"  # optional
-        ...
-    }
-    ...
-]
-...
-```
-
-For further customization, see
-[Template Notifications](https://github.com/qtoggle/qtoggleserver/wiki/Template-Notifications).
-
-For advanced event filtering, see
-[Filter Event Handlers](https://github.com/qtoggle/qtoggleserver/wiki/Filter-Event-Handlers).
-
-For available Pushover sounds, see [Pushover Sounds](https://pushover.net/api#sounds).
+See [Event Handlers](https://github.com/qtoggle/qtoggleserver/wiki/Event-Handlers) for more about filters, and
+[Template Notifications](https://github.com/qtoggle/qtoggleserver/wiki/Template-Notifications) for writing your own
+messages. The names of the available sounds are on [Pushover Sounds](https://pushover.net/api#sounds).
