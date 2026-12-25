@@ -14,6 +14,28 @@ class PushoverEventHandler(TemplateNotificationsHandler):
     BASE_URL = "https://api.pushover.net/1"
     MESSAGES_ENDPOINT = "/messages.json"
 
+    DISPLAY_NAME = "Pushover Notifications"
+    DESCRIPTION = "Sends notifications to phones and computers through Pushover."
+    PARAMS = {
+        "user_keys": {
+            "type": "list",
+            "items": {"type": "string", "min": 1},
+            "min": 1,
+            "display_name": "User Keys",
+            "description": "The keys of the Pushover users or groups that get the notifications.",
+        },
+        "api_key": {
+            "min": 1,
+            "display_name": "API Key",
+            "description": "The API token of your Pushover application.",
+            "sensitive": True,
+        },
+        "sound": {
+            "display_name": "Sound",
+            "description": "The name of a Pushover sound, such as siren. Without it, each user's own default is used.",
+        },
+    }
+
     logger = logger
 
     def __init__(self, *, user_keys: list[str], api_key: str, sound: str | None = None, **kwargs) -> None:
