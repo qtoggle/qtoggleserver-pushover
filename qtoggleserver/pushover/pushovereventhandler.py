@@ -52,7 +52,7 @@ class PushoverEventHandler(TemplateNotificationsHandler):
             "message": body or "&nbsp;",
             "html": 1,
             "token": self._api_key,
-            "user": self._user_keys,
+            "user": ",".join(self._user_keys),  # Pushover takes several keys as one field
             "timestamp": int(event.get_timestamp()),
         }
         if self._sound:
